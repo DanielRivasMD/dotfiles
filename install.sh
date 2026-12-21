@@ -31,7 +31,7 @@ if [[ -f "$manifest" ]]; then
       echo "Cloning: $repo_url → $target_dir"
       git clone "$repo_url" "$target_dir" || echo "Failed to clone $repo_url" >&2
     fi
-  done < "$manifest" >>"$logDir/repos.out" 2>>"$logDir/repos.err"
+  done <"$manifest" >>"$logDir/repos.out" 2>>"$logDir/repos.err"
 else
   echo "Clone manifest not found at $manifest" >&2
 fi
@@ -52,11 +52,11 @@ case "$os" in
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     echo "Configuring Homebrew environment in this shell..."
     if [ "$(uname -m)" = "arm64" ]; then
-        # Apple Silicon (M1/M2/M3…)
-        eval "$(/opt/homebrew/bin/brew shellenv)"
+      # Apple Silicon (M1/M2/M3…)
+      eval "$(/opt/homebrew/bin/brew shellenv)"
     else
-        # Intel Macs
-        eval "$(/usr/local/bin/brew shellenv)"
+      # Intel Macs
+      eval "$(/usr/local/bin/brew shellenv)"
     fi
     ;;
   Linux)
@@ -81,8 +81,24 @@ echo ''
 printf '==================================================\n'
 echo "Installing Go..."
 curl -sSL https://git.io/g-install | sh -s -- -y
+
+if [ ! -f "$HOME/.g/env" ]; then
+  mkdir -p "$HOME/.g"
+  cat >"$HOME/.g/env" <<'EOF'
+#!/bin/sh
+# g shell setup
+export GOROOT="${HOME}/.g/go"
+[ -z "$GOPATH" ] && export GOPATH="${HOME}/go"
+export PATH="${HOME}/.g/bin:${GOROOT}/bin:${GOPATH}/bin:$PATH"
+EOF
+fi
+
 export PATH="$HOME/.g/bin:$PATH"
+
+. "$HOME/.g/env"
+
 g install latest -y
+
 echo "installation of go & g complete, run 'source in-silico/go.sh' to install programs managed by g"
 printf '==================================================\n'
 
@@ -195,7 +211,7 @@ if [[ -f "$list" ]]; then
       echo "Downloading: $url"
       curl -LsSf "$url" -o "$dest" || echo "Failed: $url" >&2
     fi
-  done < "$list" >>"$logDir/zellij_plugins.out" 2>>"$logDir/zellij_plugins.err"
+  done <"$list" >>"$logDir/zellij_plugins.out" 2>>"$logDir/zellij_plugins.err"
 else
   echo "Zellij plugin list not found at $list" >&2
 fi
@@ -213,5 +229,5 @@ printf "%-15s %-20s %-40s %-10s\n" "julia" "juliaup" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "R" "rig" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "pyton" "uv" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "rust" "cargo" "" "OK"
- 
+
 ####################################################################################################
