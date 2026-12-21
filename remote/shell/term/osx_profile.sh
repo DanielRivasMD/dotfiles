@@ -55,13 +55,11 @@ export LESSHISTFILE="-"
 ####################################################################################################
 
 export GOPATH="$HOME/go"
-export GOROOT="$HOME/.go"
 export BUN_INSTALL="$HOME/.bun"
 
 path_additions=(
   "$HOME/bin"
   "$HOME/.cargo/bin"
-  "$GOPATH/bin"
   "$HOME/.atuin/bin"
   "$HOME/.juliaup/bin"
   "$HOME/.python/bin"
@@ -80,6 +78,12 @@ for dir in "${path_additions[@]}"; do
 done
 
 export PATH
+
+####################################################################################################
+# Go Version Manager (g)
+####################################################################################################
+
+[ -s "$HOME/.g/env" ] && source "$HOME/.g/env"
 
 ####################################################################################################
 # Runtime Sources
