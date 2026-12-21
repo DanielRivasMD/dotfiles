@@ -43,8 +43,6 @@ case "$os" in
       starship    # shell prompt
       wget        # get tool
       zprint      # Clojure pretty printer
-      wezterm
-      gcloud-cli
     )
 
     for formula in "${install_formulae[@]}"; do
@@ -75,12 +73,12 @@ case "$os" in
       alacritty           # Fast GPU-based terminal
       alfred              # App launcher and automation
       appcleaner          # Removes leftover app files
-      arc                 # Modern browser
       brave-browser       # Brave browser
       docker              # Containers and dev environments
       dropbox             # Cloud file sync
       espanso             # Text expander
       font-hack-nerd-font # Font with icons
+      gcloud-cli          # google cloud
       inkscape            # Vector graphics editor
       karabiner-elements  # Keyboard remapper
       logi-options-plus   # Logitech device config
