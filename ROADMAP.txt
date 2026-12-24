@@ -5,11 +5,11 @@ likewise, it could evolve into a zellij plugin properly if it is possible to cho
 
 update niri config | sync automatically via babel
 auto generate vimium config & implement for brave
+update zellij config
+bind g as config
 
 - use process substitution to log installation & failures => install > >(less) 2> >(tee errors.txt)
 - todor completions?
-
-bind g as config
 
 
 
