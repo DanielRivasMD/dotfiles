@@ -1,4 +1,8 @@
 ####################################################################################################
+# Bootstrap: package managers, language runtimes
+####################################################################################################
+
+####################################################################################################
 # Create log directory
 ####################################################################################################
 
@@ -7,12 +11,9 @@ logDir="${PWD}/log"
 mkdir -p "$logDir"
 
 ####################################################################################################
-# Git‐clone helper
+# Git-clone helper
 ####################################################################################################
 
-# TODO: document nerd font installation; present on shell history for ubuntu
-
-# Ensure supporting directories exist
 mkdir -p "$HOME/.completion"
 mkdir -p "$HOME/Linked"
 
@@ -41,7 +42,6 @@ printf '==================================================\n'
 # Package manager bootstrap
 ####################################################################################################
 
-# BUG: ubuntu errors out on mongodb for some reason
 echo ''
 printf '==================================================\n'
 echo "Installing Package manager..."
@@ -52,10 +52,8 @@ case "$os" in
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     echo "Configuring Homebrew environment in this shell..."
     if [ "$(uname -m)" = "arm64" ]; then
-      # Apple Silicon (M1/M2/M3…)
       eval "$(/opt/homebrew/bin/brew shellenv)"
     else
-      # Intel Macs
       eval "$(/usr/local/bin/brew shellenv)"
     fi
     ;;
@@ -70,7 +68,7 @@ case "$os" in
     echo "Unsupported OS: $os" >&2
     ;;
 esac
-echo "installation of curl & apt complete, run 'source in-silico/pkg_manager.sh' to install programs managed by package manager"
+echo "Package manager bootstrap complete. Run 'source in-silico/pkg_manager.sh' to install OS packages."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -94,12 +92,11 @@ EOF
 fi
 
 export PATH="$HOME/.g/bin:$PATH"
-
 . "$HOME/.g/env"
 
 g install latest -y
 
-echo "installation of go & g complete, run 'source in-silico/go.sh' to install programs managed by g"
+echo "Go & g complete. Run 'source in-silico/go.sh' to install Go binaries."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -110,7 +107,7 @@ echo ''
 printf '==================================================\n'
 echo "Installing Julia..."
 curl -fsSL https://install.julialang.org | sh
-echo "installation of Julia and juliaup complete, run 'source in-silico/julia.sh' to install julia packages"
+echo "Julia & juliaup complete. Run 'source in-silico/julia.sh' to install Julia packages."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -137,7 +134,7 @@ esac
 
 rig add release
 export PATH="$HOME/.rig/bin:$PATH"
-echo "installation of R and rig complete, run 'source in-silico/R.sh' to install R packages"
+echo "R & rig complete. Run 'source in-silico/R.sh' to install R packages."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -146,7 +143,7 @@ printf '==================================================\n'
 
 echo ''
 printf '==================================================\n'
-echo "Installing Python..."
+echo "Installing Python / uv..."
 case "$os" in
   Darwin)
     echo "Detected macOS – installing uv via Homebrew..."
@@ -161,7 +158,7 @@ case "$os" in
     fi
     ;;
 esac
-echo "installation of uv and uv complete, run 'source in-silico/uv.sh' to install programs managed by uv"
+echo "uv complete. Run 'source in-silico/uv.sh' to install Python tools."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -184,7 +181,7 @@ if [[ -f "$HOME/.cargo/env" ]]; then
 else
   export PATH="$HOME/.cargo/bin:$PATH"
 fi
-echo "installation of Rust and cargo complete, run 'source in-silico/rust.sh' to install programs managed by cargo"
+echo "Rust & cargo complete. Run 'source in-silico/rust.sh' to install Rust crates."
 printf '==================================================\n'
 
 ####################################################################################################
@@ -227,7 +224,8 @@ printf "%-15s %-20s %-40s %-10s\n" "pkg manager" "brew" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "go" "g" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "julia" "juliaup" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "R" "rig" "" "OK"
-printf "%-15s %-20s %-40s %-10s\n" "pyton" "uv" "" "OK"
+printf "%-15s %-20s %-40s %-10s\n" "python" "uv" "" "OK"
 printf "%-15s %-20s %-40s %-10s\n" "rust" "cargo" "" "OK"
+printf "%-15s %-20s %-40s %-10s\n" "zellij" "cargo" "" "OK"
 
 ####################################################################################################
