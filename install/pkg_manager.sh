@@ -1,17 +1,9 @@
+#!/usr/bin/env bash
+####################################################################################################
+# Package manager installs (brew / apt / snap / flatpak) + npm globals
 ####################################################################################################
 
 os="$(uname -s)"
-
-####################################################################################################
-
-# TODO: review installations
-npm install -g awk-language-server
-npm install -g bash-language-server
-npm install -g @mermaid-js/mermaid-cli
-npm install -g prettier
-npm install -g yaml-language-server
-
-####################################################################################################
 
 case "$os" in
   Darwin)
@@ -22,27 +14,37 @@ case "$os" in
     ####################################################################################################
 
     install_formulae=(
+      bat
+      bat-extras
       btop
+      cljfmt
+      clojure
+      cmake
+      coreutils
+      docker # CLI only — no daemon (Docker Desktop / Colima / OrbStack)
+      dotnet
+      fastfetch
+      ffmpeg
+      fzf
+      gh
+      helix
+      llvm
+      marksman
+      micro
+      mysql
+      node
+      nushell
+      ollama
+      openjdk
       pass
-      bat-extras  # bat utilities
-      cljfmt      # Clojure formatter
-      clojure     # Clojure
-      fastfetch   # fastfetch
-      fzf         # fuzzy finder
-      gh          # GitHub CLI
-      helix       # code editor
-      llvm        # compiler toolchain
-      marksman    # markdown assistant
-      micro       # terminal editor
-      mysql       # MySQL DB
-      nushell     # structured shell
-      ollama      # local LLM runner
-      pgformatter # SQL formatter
-      postgresql  # PostgreSQL DB
-      sqlite      # SQLite engine
-      starship    # shell prompt
-      wget        # get tool
-      zprint      # Clojure pretty printer
+      pgformatter
+      postgresql@19
+      sqlite
+      starship
+      tailscale
+      tree
+      wget
+      zprint
     )
 
     for formula in "${install_formulae[@]}"; do
@@ -50,50 +52,38 @@ case "$os" in
       brew install "${formula}"
     done
 
-    # Special taps
-    brew tap mongodb/brew
-    brew install mongodb-community
-
-    brew tap microsoft/git
-    brew install --cask git-credential-manager-core
-
+    # Taps
     brew install clojure-lsp/brew/clojure-lsp-native
-
     brew install yqrashawn/goku/goku
-
-    brew install node
-
-    brew tap xwmx/taps
 
     ####################################################################################################
     # Casks
     ####################################################################################################
 
     install_casks=(
-      alacritty           # Fast GPU-based terminal
-      alfred              # App launcher and automation
-      appcleaner          # Removes leftover app files
-      brave-browser       # Brave browser
-      docker              # Containers and dev environments
-      dropbox             # Cloud file sync
-      espanso             # Text expander
-      font-hack-nerd-font # Font with icons
-      gcloud-cli          # google cloud
-      inkscape            # Vector graphics editor
-      karabiner-elements  # Keyboard remapper
-      logi-options-plus   # Logitech device config
-      mermaid-cli         # ASCII maps
-      nordvpn             # VPN client
-      rectangle           # Window tiling
-      rig                 # R version manager
-      skim                # PDF reader with highlights
-      slack               # Team messaging
-      telegram            # Secure messaging
-      the-unarchiver      # Archive extractor
-      transmission        # Torrent client
-      vlc                 # Media player
-      whatsapp            # Messaging app
-      xquartz             # X11 server for macOS
+      alacritty
+      alfred
+      appcleaner
+      brave-browser
+      dropbox
+      espanso
+      font-hack-nerd-font
+      git-credential-manager
+      google-drive
+      karabiner-elements
+      logi-options+
+      nordvpn
+      rectangle
+      rig
+      skim
+      slack
+      telegram
+      the-unarchiver
+      transmission
+      vlc
+      whatsapp
+      xquartz
+      zoom
     )
 
     for cask in "${install_casks[@]}"; do
@@ -107,22 +97,20 @@ case "$os" in
       echo "Detected Ubuntu – using apt / flatpak"
 
       ####################################################################################################
-      # Formulae equivalents
+      # Packages
       ####################################################################################################
 
-      # TODO: decide & document: starship, nushell & nerd-fonts
-
       install_packages=(
-        bat          # available as 'bat'
-        fzf          # fuzzy finder
-        gh           # GitHub CLI
-        llvm         # compiler toolchain
-        micro        # terminal editor
-        mysql-server # MySQL DB
-        nodejs       # javascript
-        npm          # javascrip
-        postgresql   # PostgreSQL DB
-        sqlite3      # SQLite engine
+        bat
+        fzf
+        gh
+        llvm
+        micro
+        mysql-server
+        nodejs
+        npm
+        postgresql
+        sqlite3
       )
 
       echo "Updating package lists..."
@@ -137,16 +125,6 @@ case "$os" in
       sudo snap install ghostty --classic
       sudo snap install marksman
 
-      # MongoDB
-      wget -qO - https://www.mongodb.org/static/pgp/server-7.0.asc |
-        sudo gpg --dearmor -o /usr/share/keyrings/mongodb.gpg
-
-      echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb.gpg ] \
-        https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" |
-        sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
-
-      sudo apt install -y mongodb-org
-
       # Git Credential Manager
       wget https://github.com/git-ecosystem/git-credential-manager/releases/download/v2.6.1/gcm-linux_amd64.2.6.1.deb -O /tmp/gcm.deb
       sudo dpkg -i /tmp/gcm.deb
@@ -155,7 +133,7 @@ case "$os" in
       sudo apt install -y libsecret-1-0 libsecret-1-dev gnome-keyring pass gnupg2
       git config --global credential.credentialStore secretservice
 
-      # Install Clojure CLI
+      # Clojure CLI
       sudo apt install -y bash curl rlwrap openjdk-17-jdk unzip
 
       curl -L -o /tmp/linux-install.sh https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh
@@ -163,7 +141,7 @@ case "$os" in
       sudo /tmp/linux-install.sh
       rm /tmp/linux-install.sh
 
-      # Install Clojure LSP (latest release)
+      # Clojure LSP
       localBin="${HOME}/.local/bin"
       mkdir -p "$localBin"
       wget -O /tmp/clojure-lsp.zip https://github.com/clojure-lsp/clojure-lsp/releases/latest/download/clojure-lsp-native-linux-amd64.zip
@@ -171,8 +149,6 @@ case "$os" in
       chmod +x "$localBin/clojure-lsp"
       rm /tmp/clojure-lsp.zip
 
-      sudo apt install nodejs npm
-      sudo npm install -g bash-language-server
       sudo apt install shfmt
       sudo apt install solaar
       sudo apt install texlive-xetex
@@ -185,21 +161,15 @@ case "$os" in
       sudo apt install -y flatpak gnome-software-plugin-flatpak
       flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
-      # Terminal emulator
       sudo apt install -y alacritty
 
-      # Core editor
-
-      # Productivity
       flatpak install -y flathub com.dropbox.Client
       flatpak install -y flathub org.inkscape.Inkscape
       flatpak install -y flathub com.slack.Slack
       flatpak install -y flathub org.videolan.VLC
 
-      # Fonts
       sudo apt install -y fonts-hack-ttf
 
-      # Browser
       sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
       sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
       sudo apt install brave-browser
@@ -210,5 +180,18 @@ case "$os" in
     exit 1
     ;;
 esac
+
+####################################################################################################
+# npm globals — run after node is installed (macOS: brew; Linux: apt)
+####################################################################################################
+
+if command -v npm >/dev/null; then
+  npm install -g awk-language-server
+  npm install -g bash-language-server
+  npm install -g prettier
+  npm install -g yaml-language-server
+else
+  echo "npm not found — skipping npm globals. Install node/npm first, then re-run this section." >&2
+fi
 
 ####################################################################################################
