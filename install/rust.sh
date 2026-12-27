@@ -1,14 +1,14 @@
 ####################################################################################################
-# Cargo Setup
+# Cargo setup + Rust crates
 ####################################################################################################
 
 # Add dependency via cargo-edit (run `cargo add <crate>` in projects)
 cargo add ratatui
 
-# Install Atuin (shell history replacement with sync & search)
+# Atuin (shell history)
 curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --non-interactive
 
-# Install Deno & Deployctl
+# Deno & deployctl
 curl -fsSL https://deno.land/install.sh | sh -s -- -y
 deno install -A jsr:@deno/deployctl --global
 
@@ -21,7 +21,6 @@ CRATES=(
   "asciinema --locked --git https://github.com/asciinema/asciinema"               # terminal session recorder
   "agg --git https://github.com/asciinema/agg"                                    # gif generator
   "bacon --locked"                                                                # watch Rust builds & rerun
-  "bat --locked"                                                                  # syntax-highlighted `cat`
   "bartib"                                                                        # task time monitor
   "bottom --locked"                                                               # system monitor (like htop)
   "cargo-benchcmp"                                                                # compare benchmark results
@@ -46,19 +45,20 @@ CRATES=(
   "ddh --git https://github.com/darakian/ddh"                                     # dedup disk usage analyzer
   "diesel_cli"                                                                    # Diesel ORM CLI
   "du-dust"                                                                       # disk usage analyzer
-  "eza"                                                                           # modern `ls` replacement
   "eva"                                                                           # REPL calculator
+  "eza"                                                                           # modern `ls` replacement
   "fd-find"                                                                       # fast file finder
   "flamegraph"                                                                    # profiling visualizer
   "gifski"                                                                        # GIF encoder
   "git-delta"                                                                     # improved diff viewer
   "hexyl"                                                                         # hex viewer
   "hgrep"                                                                         # syntax-aware grep
+  "himalaya"                                                                      # terminal email client
   "htmlq"                                                                         # HTML query tool
   "hyperfine"                                                                     # command benchmarker
-  "jnv"                                                                           # JSON converter
   "jiggy"                                                                         # interactive CLI helper
   "jless --locked"                                                                # JSON pager
+  "jnv"                                                                           # JSON converter
   "just"                                                                          # task runner
   "just-lsp"                                                                      # just language server
   "kalker"                                                                        # terminal calculator
@@ -77,8 +77,8 @@ CRATES=(
   "ripgrep"                                                                       # fast grep alternative
   "ripgrep_all --locked"                                                          # search archives & PDFs
   "samesame"                                                                      # fuzzy string matcher
-  "serpl"                                                                         # interactive replace
   "sd"                                                                            # find & replace
+  "serpl"                                                                         # interactive replace
   "sheldon --locked"                                                              # Zsh plugin manager
   "taplo-cli --locked"                                                            # TOML linter
   "tauri-cli"                                                                     # Tauri CLI
@@ -89,19 +89,19 @@ CRATES=(
   "trippy --locked"                                                               # network traceroute tool
   "typos-cli"                                                                     # terminal spelling
   "viu"                                                                           # terminal image viewer
-  "watchexec-cli --locked"                                                        # watch & run commands
   "wasm-pack"                                                                     # wasm builder
+  "watchexec-cli --locked"                                                        # watch & run commands
   "wordcrab"                                                                      # dictionary CLI
   "xan --locked"                                                                  # CSV magician
   "xcp"                                                                           # parallel copy
-  "yazi-fm --locked"                                                              # terminal file manager (core)
-  "yazi-cli --locked"                                                             # terminal file manager (CLI)
+  "yazi-build --locked"                                                           # Yazi build tool
+  "yazi-cli --locked"                                                             # Yazi CLI
+  "yazi-fm --locked"                                                              # Yazi file manager core
   "zoxide --locked"                                                               # smarter `cd` with frequency
 )
 
 ####################################################################################################
 
-# Install each crate
 for crate in "${CRATES[@]}"; do
   echo "Installing: cargo install ${crate}"
 
