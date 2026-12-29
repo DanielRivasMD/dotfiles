@@ -22,7 +22,6 @@ CRATES=(
   "agg --git https://github.com/asciinema/agg"                                    # gif generator
   "bacon --locked"                                                                # watch Rust builds & rerun
   "bartib"                                                                        # task time monitor
-  "bottom --locked"                                                               # system monitor (like htop)
   "cargo-benchcmp"                                                                # compare benchmark results
   "cargo-binstall"                                                                # fast binary installer for crates
   "cargo-cache"                                                                   # inspect/manage cargo cache
@@ -45,7 +44,6 @@ CRATES=(
   "ddh --git https://github.com/darakian/ddh"                                     # dedup disk usage analyzer
   "diesel_cli"                                                                    # Diesel ORM CLI
   "du-dust"                                                                       # disk usage analyzer
-  "eva"                                                                           # REPL calculator
   "eza"                                                                           # modern `ls` replacement
   "fd-find"                                                                       # fast file finder
   "flamegraph"                                                                    # profiling visualizer
@@ -61,7 +59,6 @@ CRATES=(
   "jnv"                                                                           # JSON converter
   "just"                                                                          # task runner
   "just-lsp"                                                                      # just language server
-  "kalker"                                                                        # terminal calculator
   "kanata --locked"                                                               # keyboard comfort
   "kdl-lsp"                                                                       # kdl parser
   "kdlfmt"                                                                        # kdl formatter
