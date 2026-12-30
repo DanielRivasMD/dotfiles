@@ -209,7 +209,9 @@ git:
   # If true, pass the --all arg to git fetch
   fetchAll: true
   # Command used when displaying the current branch git log in the main window
-  branchLogCmd: git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --
+  branchLogs:
+    - customLogCommand: git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --
+    - {}
   # If true, do not spawn a separate process when using GPG
   overrideGpg: false
   # If true, do not allow force pushes
@@ -245,8 +247,9 @@ git:
   # When copying commit hashes to the clipboard, truncate them to this
   # length. Set to 40 to disable truncation.
   truncateCopiedCommitHashesTo: 12
-  allBranchesLogCmds:
-    - git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium
+  allBranchesLogs:
+    - customLogCommand: git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium
+    - {}
 ####################################################################################################
 
 # Periodic update checks
@@ -336,15 +339,13 @@ promptToReturnFromSubprocess: true
 # Keybindings
 keybinding:
   universal:
-    quit: Q
+    quit: [Q, <ctrl+c>]
     # quit-alt1: <c-c>
     return: <esc>
     quitWithoutChangingDirectory: q
     togglePanel: <tab>
-    prevItem: <disabled>
-    nextItem: <disabled>
-    prevItem-alt: <up>
-    nextItem-alt: <down>
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
     prevPage: '<pgup>'
     nextPage: '<pgdown>'
     scrollLeft: H
@@ -354,12 +355,8 @@ keybinding:
     toggleRangeSelect: <disabled>
     rangeSelectDown: <s-down>
     rangeSelectUp: <s-up>
-    prevBlock: <disabled>
-    nextBlock: <disabled>
-    nextBlock-alt: <disabled>
-    prevBlock-alt: <disabled>
-    prevBlock-alt2: '<c-n>'
-    nextBlock-alt2: '<c-p>'
+    prevBlock: ['<c-n>', h, <backtab>]
+    nextBlock: ['<c-p>', l, <tab>]
     jumpToBlock:
       - '1'
       - '2'
@@ -374,17 +371,13 @@ keybinding:
     select: <space>
     goInto: <enter>
     confirm: <enter>
-    confirmInEditor: <disabled>
+    confirmInEditor: <ctrl+s>
     remove: d
     new: n
     edit: e
     openFile: <disabled>
-    scrollUpMain: <disabled>
-    scrollDownMain: <disabled>
-    scrollUpMain-alt1: <disabled>
-    scrollDownMain-alt1: <disabled>
-    scrollUpMain-alt2: '<c-x>'
-    scrollDownMain-alt2: '<c-y>'
+    scrollUpMain: ['<c-x>', K, <ctrl+u>]
+    scrollDownMain: ['<c-y>', J, <ctrl+d>]
     executeShellCommand: ':'
     createRebaseOptionsMenu: m
     # 'Files' appended for legacy reasons
@@ -400,8 +393,7 @@ keybinding:
     undo: u
     redo: U
     filteringMenu: '<c-j>'
-    diffingMenu: <disabled>
-    diffingMenu-alt: W
+    diffingMenu: [W, <ctrl+e>]
     copyToClipboard: y
     openRecentRepos: '<c-t>'
     submitEditorText: <enter>
